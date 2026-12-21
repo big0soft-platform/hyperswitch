@@ -540,10 +540,12 @@ pub fn map_query_status(
     if response.previous_tran_ref.is_some() {
         return enums::AttemptStatus::Pending;
     }
-    if let Some(tran_type) = response.tran_type.as_deref() {
-        if !tran_type.eq_ignore_ascii_case("sale") {
-            return enums::AttemptStatus::Pending;
-        }
+    let is_sale = response
+        .tran_type
+        .as_deref()
+        .is_some_and(|tran_type| tran_type.eq_ignore_ascii_case("sale"));
+    if !is_sale {
+        return enums::AttemptStatus::Pending;
     }
 
     let status = response
@@ -831,6 +833,19 @@ mod tests {
         );
         assert_eq!(
             map_query_status(&response, "other-cart", 12350, Currency::JOD, &converter),
+            AttemptStatus::Pending
+        );
+
+        let mut missing_tran_type = response.clone();
+        missing_tran_type.tran_type = None;
+        assert_eq!(
+            map_query_status(
+                &missing_tran_type,
+                "cart-1",
+                12350,
+                Currency::JOD,
+                &converter
+            ),
             AttemptStatus::Pending
         );
     }
