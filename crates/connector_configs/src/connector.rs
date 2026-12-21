@@ -478,6 +478,7 @@ pub struct ConnectorConfig {
     #[cfg(feature = "payouts")]
     pub paypal_payout: Option<ConnectorTomlConfig>,
     pub paystack: Option<ConnectorTomlConfig>,
+    pub paytabs: Option<ConnectorTomlConfig>,
     pub paytm: Option<ConnectorTomlConfig>,
     pub payu: Option<ConnectorTomlConfig>,
     pub peachpayments: Option<ConnectorTomlConfig>,
@@ -772,6 +773,7 @@ impl ConnectorConfig {
             Connector::Paypal => Ok(connector_data.paypal),
             Connector::Paysafe => Ok(connector_data.paysafe),
             Connector::Paystack => Ok(connector_data.paystack),
+            Connector::Paytabs => Ok(connector_data.paytabs),
             Connector::Payu => Ok(connector_data.payu),
             Connector::Peachpayments => Ok(connector_data.peachpayments),
             Connector::Placetopay => Ok(connector_data.placetopay),

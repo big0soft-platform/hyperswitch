@@ -353,6 +353,7 @@ async fn incoming_webhooks_core(
                         profile,
                         webhook_details,
                         source_verified,
+                        connector.id(),
                     ))
                     .await
                     .attach_printable("Incoming webhook flow for payments failed")?,
@@ -434,8 +435,9 @@ async fn payments_incoming_webhook_flow(
     profile: domain::Profile,
     webhook_details: api::IncomingWebhookDetails,
     source_verified: bool,
+    connector_name: &str,
 ) -> CustomResult<WebhookResponseTracker, errors::ApiErrorResponse> {
-    let consume_or_trigger_flow = if source_verified {
+    let consume_or_trigger_flow = if source_verified && connector_name != "paytabs" {
         payments::CallConnectorAction::HandleResponse {
             resource_object: webhook_details.resource_object,
             event_type: None,

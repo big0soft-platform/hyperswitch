@@ -149,6 +149,7 @@ impl ForeignTryFrom<api_enums::Connector> for euclid::enums::RoutableConnectors 
             api_enums::Connector::Paypal => Self::Paypal,
             api_enums::Connector::Paysafe => Self::Paysafe,
             api_enums::Connector::Paystack => Self::Paystack,
+            api_enums::Connector::Paytabs => Self::Paytabs,
             api_enums::Connector::Payu => Self::Payu,
             api_enums::Connector::Peachpayments => Self::Peachpayments,
             api_models::enums::Connector::Placetopay => Self::Placetopay,

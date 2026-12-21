@@ -176,6 +176,7 @@ pub enum Connector {
     Paypal,
     Paysafe,
     Paystack,
+    Paytabs,
     Paytm,
     Payconex,
     Payu,
@@ -466,6 +467,7 @@ impl Connector {
             | Self::Paypal
             | Self::Paysafe
             | Self::Paystack
+            | Self::Paytabs
             | Self::Payu
             | Self::Placetopay
             | Self::Powertranz

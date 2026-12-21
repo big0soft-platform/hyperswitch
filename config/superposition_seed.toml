@@ -2847,6 +2847,7 @@ connector = { position = 1, schema = { enum = [
     "paypal",
     "paysafe",
     "paystack",
+    "paytabs",
     "paytm",
     "payu",
     "peachpayments",

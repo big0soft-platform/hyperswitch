@@ -516,6 +516,9 @@ impl ConnectorData {
                 enums::Connector::Paystack => {
                     Ok(ConnectorEnum::Old(Box::new(connector::Paystack::new())))
                 }
+                enums::Connector::Paytabs => {
+                    Ok(ConnectorEnum::Old(Box::new(connector::Paytabs::new())))
+                }
                 // enums::Connector::Thunes => Ok(ConnectorEnum::Old(Box::new(connector::Thunes))),
                 enums::Connector::Tesouro => {
                     Ok(ConnectorEnum::Old(Box::new(connector::Tesouro::new())))

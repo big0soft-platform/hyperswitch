@@ -115,6 +115,7 @@ pub struct ConnectorAuthentication {
     pub paypal: Option<BodyKey>,
     pub paysafe: Option<BodyKey>,
     pub paystack: Option<HeaderKey>,
+    pub paytabs: Option<BodyKey>,
     pub paytm: Option<HeaderKey>,
     pub payconex: Option<BodyKey>,
     pub citigate: Option<BodyKey>,
