@@ -292,14 +292,14 @@ impl TryFrom<&PaytabsRouterData<&PaymentsAuthorizeRouterData>> for PaytabsPaymen
             .into());
         }
 
-        let mut cart_description = router_data
-            .description
-            .clone()
-            .filter(|value| !value.trim().is_empty())
-            .unwrap_or_else(|| "Payment".to_string());
-        if cart_description.len() > 128 {
-            cart_description.truncate(128);
-        }
+        let cart_description = truncate_utf8(
+            &router_data
+                .description
+                .clone()
+                .filter(|value| !value.trim().is_empty())
+                .unwrap_or_else(|| "Payment".to_string()),
+            128,
+        );
 
         let return_url = router_data.request.get_router_return_url()?.expose();
         validate_https_url(&return_url, "return_url")?;
@@ -753,6 +753,14 @@ pub fn sync_router_data_from_query(
     })
 }
 
+pub fn truncate_utf8(value: &str, max_bytes: usize) -> String {
+    if value.len() <= max_bytes {
+        value.to_string()
+    } else {
+        value[..value.floor_char_boundary(max_bytes)].to_string()
+    }
+}
+
 pub fn is_refund_or_follow_up_webhook(body: &PaytabsWebhookBody) -> bool {
     if body.previous_tran_ref.is_some() {
         return true;
@@ -900,6 +908,17 @@ mod tests {
             map_query_status(&response, "cart-1", 1000, Currency::USD, &converter),
             AttemptStatus::Pending
         );
+    }
+
+    #[test]
+    fn cart_description_truncation_keeps_utf8() {
+        let mut description = "a".repeat(127);
+        description.push('ا');
+        assert_eq!(description.len(), 129);
+        assert!(!description.is_char_boundary(128));
+        let truncated = truncate_utf8(&description, 128);
+        assert_eq!(truncated, "a".repeat(127));
+        assert!(truncated.is_char_boundary(truncated.len()));
     }
 
     #[test]
