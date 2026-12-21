@@ -69,6 +69,7 @@ jobs:
             VERSION_FEATURE_SET=v1
             CARGO_BUILD_PROFILE=release
             RUN_ENV=sandbox
+            EXTRA_FEATURES=--features redis-rs
           tags: |
             ${{ env.IMAGE }}:${{ steps.meta.outputs.short_sha }}
             ${{ env.IMAGE }}:latest
