@@ -1049,7 +1049,7 @@ async fn payments_incoming_webhook_flow(
     content: &super::gateway::WebhookContent,
     webhook_resource_data: Option<WebhookResourceData>,
 ) -> CustomResult<WebhookResponseTracker, errors::ApiErrorResponse> {
-    let consume_or_trigger_flow = if source_verified {
+    let consume_or_trigger_flow = if source_verified && connector.id() != "paytabs" {
         let resource_object = webhook_details.resource_object.clone();
         match content {
             super::gateway::WebhookContent::Direct(_) => {

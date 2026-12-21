@@ -10474,3 +10474,19 @@ key1 = "Cashouts Pass"
 api_secret = "Payload Signature Secret"
 [[eron_payout.bank_transfer]]
 payment_method_type = "tes"
+
+[paytabs]
+[[paytabs.card_redirect]]
+  payment_method_type = "card_redirect"
+[paytabs.connector_auth.BodyKey]
+api_key = "Server Key"
+key1 = "Profile ID"
+[paytabs.connector_webhook_details]
+merchant_secret = "Server Key"
+[paytabs.metadata.region]
+name = "region"
+label = "PayTabs region"
+placeholder = "Select PayTabs region"
+required = false
+type = "Select"
+options = ["Ksa", "Uae", "Egypt", "Oman", "Jordan", "Kuwait", "Iraq", "Morocco", "Qatar", "Global"]

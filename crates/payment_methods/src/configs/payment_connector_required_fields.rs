@@ -1354,7 +1354,29 @@ impl RequiredFields {
                     ),
                     (
                         enums::PaymentMethodType::CardRedirect,
-                        connectors(vec![(
+                        connectors(vec![
+                            (
+                                Connector::Paytabs,
+                                fields(
+                                    vec![],
+                                    vec![
+                                        RequiredField::BillingFirstName(
+                                            "first_name",
+                                            FieldType::UserFullName,
+                                        ),
+                                        RequiredField::BillingLastName(
+                                            "last_name",
+                                            FieldType::UserFullName,
+                                        ),
+                                        RequiredField::BillingEmail,
+                                        RequiredField::BillingPhone,
+                                        RequiredField::BillingPhoneCountryCode,
+                                        RequiredField::BillingAddressCountries(vec!["ALL"]),
+                                    ],
+                                    vec![],
+                                ),
+                            ),
+                            (
                             // Eron WebPay — Transbank's Chilean redirect method.
                             Connector::Eron,
                             fields(

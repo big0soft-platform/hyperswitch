@@ -528,6 +528,11 @@ impl ConnectorAuthTypeAndMetadataValidation<'_> {
                 paystack::transformers::PaystackAuthType::try_from(self.auth_type)?;
                 Ok(())
             }
+            api_enums::Connector::Paytabs => {
+                paytabs::transformers::PaytabsAuthType::try_from(self.auth_type)?;
+                paytabs::transformers::PaytabsConnectorMetadata::try_from(self.connector_meta_data)?;
+                Ok(())
+            }
             api_enums::Connector::Payu => {
                 payu::transformers::PayuAuthType::try_from(self.auth_type)?;
                 Ok(())

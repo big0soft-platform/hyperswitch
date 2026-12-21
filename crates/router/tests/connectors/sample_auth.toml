@@ -338,6 +338,10 @@ api_key= "API Key"
 [paystack]
 api_key = "API Key"
 
+[paytabs]
+api_key = "Server Key"
+key1 = "Profile ID"
+
 [recurly]
 api_key= "API Key"
 

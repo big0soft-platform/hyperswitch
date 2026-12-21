@@ -116,6 +116,7 @@ pub mod payone;
 pub mod paypal;
 pub mod paysafe;
 pub mod paystack;
+pub mod paytabs;
 pub mod paytm;
 pub mod payu;
 pub mod peachpayments;
@@ -202,7 +203,7 @@ pub use self::{
     paybox::Paybox, payconex::Payconex, paydotcom::Paydotcom, payeezy::Payeezy, payhound::Payhound,
     payjustnow::Payjustnow, payjustnowinstore::Payjustnowinstore, payload::Payload, payme::Payme,
     paynearme::Paynearme, payone::Payone, paypal::Paypal, paysafe::Paysafe, paystack::Paystack,
-    paytm::Paytm, payu::Payu, peachpayments::Peachpayments, phonepe::Phonepe,
+    paytabs::Paytabs, paytm::Paytm, payu::Payu, peachpayments::Peachpayments, phonepe::Phonepe,
     placetopay::Placetopay, plaid::Plaid, powertranz::Powertranz, prophetpay::Prophetpay,
     rapidconnect::Rapidconnect, rapyd::Rapyd, razorpay::Razorpay, recurly::Recurly, redsys::Redsys,
     revolv3::Revolv3, riskified::Riskified, saferpay::Saferpay, sanlam_payshield::SanlamPayshield,

@@ -131,6 +131,7 @@ pub struct Connectors {
     pub paypal: ConnectorParams,
     pub paysafe: ConnectorParams,
     pub paystack: ConnectorParams,
+    pub paytabs: ConnectorParams,
     pub paytm: ConnectorParams,
     pub payu: ConnectorParams,
     pub peachpayments: ConnectorParams,

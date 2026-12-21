@@ -133,6 +133,7 @@ mod trustly;
 mod trustpay;
 mod trustpayments;
 mod tsys;
+mod paytabs;
 mod unified_authentication_service;
 mod utils;
 mod vgs;
